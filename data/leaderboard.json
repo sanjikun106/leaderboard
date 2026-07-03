@@ -1,0 +1,76 @@
+{
+  "title": "Leaderbaord",
+  "updatedAt": "2026-07-04T00:00:00.000Z",
+  "players": [
+    {
+      "id": "nova",
+      "name": "Nova",
+      "score": 2450,
+      "accent": "#c8ff2f",
+      "previousRank": null
+    },
+    {
+      "id": "rook",
+      "name": "Rook",
+      "score": 1870,
+      "accent": "#67f7ff",
+      "previousRank": null
+    },
+    {
+      "id": "zara",
+      "name": "Zara",
+      "score": 1520,
+      "accent": "#ff634d",
+      "previousRank": null
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "score": 1210,
+      "accent": "#7affb6",
+      "previousRank": null
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "score": 980,
+      "accent": "#f8c64f",
+      "previousRank": null
+    },
+    {
+      "id": "cipher",
+      "name": "Cipher",
+      "score": 875,
+      "accent": "#67f7ff",
+      "previousRank": null
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "score": 690,
+      "accent": "#ff7a4f",
+      "previousRank": null
+    },
+    {
+      "id": "onyx",
+      "name": "Onyx",
+      "score": 560,
+      "accent": "#c8ff2f",
+      "previousRank": null
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel",
+      "score": 430,
+      "accent": "#67f7ff",
+      "previousRank": null
+    },
+    {
+      "id": "lynx",
+      "name": "Lynx",
+      "score": 320,
+      "accent": "#ff634d",
+      "previousRank": null
+    }
+  ]
+}

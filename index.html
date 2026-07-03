@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta
+      name="description"
+      content="A persistent GitHub Pages leaderboard with owner-only score editing."
+    >
+    <title>Leaderbaord</title>
+    <link rel="preconnect" href="https://api.github.com">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="Leaderboard controls">
+        <a class="brand-lockup" href="./" aria-label="Leaderbaord home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path d="M24 4 42 14v20L24 44 6 34V14L24 4Z"></path>
+              <path d="M15 28h18M18 22h12M21 16h6"></path>
+            </svg>
+          </span>
+          <span>Leaderbaord</span>
+        </a>
+
+        <div class="top-actions">
+          <button class="ghost-button" type="button" data-action="refresh">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 1-15.4 6.4M3 12A9 9 0 0 1 18.4 5.6"></path>
+              <path d="M21 4v6h-6M3 20v-6h6"></path>
+            </svg>
+            <span>Refresh board</span>
+          </button>
+          <button
+            class="owner-toggle"
+            type="button"
+            data-action="toggle-owner"
+            aria-controls="ownerDeck"
+            aria-expanded="true"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 11V8a5 5 0 0 1 10 0v3"></path>
+              <path d="M5 11h14v10H5z"></path>
+              <path d="M12 15v2"></path>
+            </svg>
+            <span>Owner deck</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="observatory" aria-live="polite">
+        <section class="champion-spine" aria-label="Top three contenders">
+          <div class="spine-rail" aria-hidden="true"></div>
+          <div class="champion-stack" id="championStack"></div>
+          <div class="spine-footer">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="sourceLabel">Loading signal</span>
+          </div>
+        </section>
+
+        <section class="board-core" aria-labelledby="boardTitle">
+          <div class="board-crown">
+            <div>
+              <h1 id="boardTitle">Leaderbaord</h1>
+              <p id="updatedLabel">Syncing with GitHub</p>
+            </div>
+            <div class="mode-chip" id="modeChip">
+              <span class="eye-glyph" aria-hidden="true"></span>
+              <span>Viewer mode</span>
+            </div>
+          </div>
+
+          <div class="table-shell">
+            <div class="table-head" role="row">
+              <span>Rank</span>
+              <span>Contender</span>
+              <span>Points</span>
+              <span>Drift</span>
+            </div>
+            <div class="rank-list" id="rankList"></div>
+          </div>
+
+          <div class="signal-footer">
+            <div>
+              <strong id="entryCount">0 contenders</strong>
+              <span>Public board</span>
+            </div>
+            <div>
+              <strong id="highScore">0 pts</strong>
+              <span>High signal</span>
+            </div>
+            <div>
+              <strong id="saveState">Clean</strong>
+              <span>Draft state</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="owner-deck" id="ownerDeck" aria-label="Owner editing panel">
+          <div class="deck-header">
+            <div>
+              <h2>Owner deck</h2>
+              <p id="authStatus">Read only</p>
+            </div>
+            <button
+              class="icon-button"
+              type="button"
+              data-action="collapse-owner"
+              aria-label="Collapse owner deck"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m18 15-6-6-6 6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <form class="token-form" id="tokenForm">
+            <label for="tokenInput">GitHub token</label>
+            <div class="token-row">
+              <input
+                id="tokenInput"
+                name="token"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="ghp_ or github_pat_..."
+              >
+              <button
+                class="icon-button"
+                type="button"
+                data-action="toggle-token"
+                aria-label="Show token"
+              >
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path>
+                  <path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="token-actions">
+              <button class="ghost-button compact" type="submit">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 7h3a4 4 0 1 1 0 8h-3"></path>
+                  <path d="M9 17H6a4 4 0 1 1 0-8h3"></path>
+                  <path d="M8 12h8"></path>
+                </svg>
+                <span>Unlock</span>
+              </button>
+              <button class="text-button" type="button" data-action="forget-token">
+                Forget
+              </button>
+            </div>
+          </form>
+
+          <div class="deck-divider"></div>
+
+          <section aria-label="Edit contenders">
+            <h3>Edit contenders</h3>
+            <div class="editor-list" id="editorList"></div>
+          </section>
+
+          <form class="add-form" id="addForm">
+            <h3>Add contender</h3>
+            <div class="field-grid">
+              <label>
+                <span>Name</span>
+                <input id="newName" name="name" type="text" maxlength="32" placeholder="Enter name">
+              </label>
+              <label>
+                <span>Score</span>
+                <input id="newScore" name="score" type="number" min="0" step="1" value="0">
+              </label>
+            </div>
+            <button class="coral-button" type="submit">Add contender</button>
+          </form>
+
+          <div class="deck-divider"></div>
+
+          <div class="save-row">
+            <button class="save-button" type="button" data-action="save" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4h12l2 2v14H5z"></path>
+                <path d="M8 4v6h8V4M8 20v-6h8v6"></path>
+              </svg>
+              <span>Save changes</span>
+            </button>
+            <p class="save-copy" id="saveCopy">All changes saved</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
